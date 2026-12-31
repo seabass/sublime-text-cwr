@@ -2,6 +2,7 @@
 /.gitattributes  export-ignore
 /.gitignore      export-ignore
 /tools           export-ignore
+/syntax_test_*   export-ignore
 
 # Keep LF line endings on every platform.
 * text=auto eol=lf
