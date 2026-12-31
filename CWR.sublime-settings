@@ -1,0 +1,12 @@
+// Settings for CWR files. Records are fixed-width, so trailing spaces are data
+// and lines must not wrap.
+{
+	"word_wrap": false,
+	"trim_trailing_white_space_on_save": false,
+	"trim_automatic_white_space": false,
+	"translate_tabs_to_spaces": false,
+	// A stray tab character still occupies exactly one column of the record.
+	"tab_size": 1,
+	"detect_indentation": false,
+	"auto_indent": false
+}

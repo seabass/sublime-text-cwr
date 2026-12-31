@@ -1,0 +1,224 @@
+# SYNTAX TEST "Packages/CWR/CWR.sublime-syntax"
+HDRPB817344242MATERIA COLLECTIONS                          01.102025042219353620250422               2.2000CWRPHP                        0.1
+# <- meta.record.control.cwr meta.field.record-type.cwr
+#  ^^ meta.field.sender-type.cwr
+#    ^^^^^^^^^ meta.field.sender-id.cwr
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.sender-name.cwr
+#                                                          ^^^^^ meta.field.edi-standard-version-number.cwr
+#                                                               ^^^^^^^^ meta.field.creation-date.cwr
+#                                                                       ^^^^^^ meta.field.creation-time.cwr
+#                                                                             ^^^^^^^^ meta.field.transmission-date.cwr
+#                                                                                     ^^^^^^^^^^^^^^^ meta.field.character-set.cwr
+#                                                                                                    ^^^ meta.field.version.cwr
+#                                                                                                       ^^^ meta.field.revision.cwr
+#                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.software-package.cwr
+#                                                                                                                                        ^^^ meta.field.software-package-version.cwr
+GRHNWR0000002.200000000000
+# <- meta.record.control.cwr meta.field.record-type.cwr
+#  ^^^ meta.field.transaction-type.cwr
+#     ^^^^^ meta.field.group-id.cwr
+#          ^^^^^ meta.field.version-number-for-this-transaction-type.cwr
+#               ^^^^^^^^^^ meta.field.batch-request.cwr
+NWR0000000000000000MEGALOVANIA                                                 ENMCMP-001-100  T9240313002                    POP      YMUS   ORI   ORIORI                                        PP 000                                                           N
+# <- meta.record.transaction.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.work-title.cwr
+#                                                                              ^^ meta.field.language-code.cwr
+#                                                                                ^^^^^^^^^^^^^^ meta.field.submitter-work-number.cwr
+#                                                                                              ^^^^^^^^^^^ meta.field.iswc.cwr
+#                                                                                                         ^^^^^^^^ meta.field.copyright-date.cwr
+#                                                                                                                 ^^^^^^^^^^^^ meta.field.copyright-number.cwr
+#                                                                                                                             ^^^ meta.field.musical-work-distribution.cwr
+#                                                                                                                                ^^^^^^ meta.field.duration.cwr
+#                                                                                                                                      ^ meta.field.recorded-indicator.cwr
+#                                                                                                                                       ^^^ meta.field.text-music-relationship.cwr
+#                                                                                                                                          ^^^ meta.field.composite-type.cwr
+#                                                                                                                                             ^^^ meta.field.version-type.cwr
+#                                                                                                                                                ^^^ meta.field.excerpt-type.cwr
+#                                                                                                                                                   ^^^ meta.field.music-arrangement.cwr
+#                                                                                                                                                      ^^^ meta.field.lyric-adaptation.cwr
+#                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.contact-name.cwr
+#                                                                                                                                                                                       ^^^^^^^^^^ meta.field.contact-id.cwr
+#                                                                                                                                                                                                 ^^ meta.field.cwr-work-type.cwr
+#                                                                                                                                                                                                   ^ meta.field.grand-rights-ind.cwr
+#                                                                                                                                                                                                    ^^^ meta.field.composite-component-count.cwr
+#                                                                                                                                                                                                       ^^^^^^^^ meta.field.date-of-publication-of-printed-edition.cwr
+#                                                                                                                                                                                                               ^ meta.field.exceptional-clause.cwr
+#                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.opus-number.cwr
+#                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.catalogue-number.cwr
+#                                                                                                                                                                                                                                                                  ^ meta.field.priority-flag.cwr
+SWR0000000000000001858132718FOX                                          TOBY                          N           858132718     05000   00000   00000
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^^ meta.field.interested-party-number.cwr
+#                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.writer-last-name.cwr
+#                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.writer-first-name.cwr
+#                                                                                                      ^ meta.field.writer-unknown-indicator.cwr
+#                                                                                                       ^^ meta.field.writer-designation-code.cwr
+#                                                                                                         ^^^^^^^^^ meta.field.tax-id-number.cwr
+#                                                                                                                  ^^^^^^^^^^^ meta.field.writer-ipi-name-number.cwr
+#                                                                                                                             ^^^ meta.field.pr-affiliation-society-number.cwr
+#                                                                                                                                ^^^^^ meta.field.pr-ownership-share.cwr
+#                                                                                                                                     ^^^ meta.field.mr-society.cwr
+#                                                                                                                                        ^^^^^ meta.field.mr-ownership-share.cwr
+#                                                                                                                                             ^^^ meta.field.sr-society.cwr
+#                                                                                                                                                ^^^^^ meta.field.sr-ownership-share.cwr
+SPU000000000000000200817344242MATERIA COLLECTIONS                          N                                       00000   00000   00000
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^ meta.field.publisher-sequence-number.cwr
+#                    ^^^^^^^^^ meta.field.interested-party-number.cwr
+#                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.publisher-name.cwr
+#                                                                          ^ meta.field.publisher-unknown-indicator.cwr
+#                                                                           ^^ meta.field.publisher-type.cwr
+#                                                                             ^^^^^^^^^ meta.field.tax-id-number.cwr
+#                                                                                      ^^^^^^^^^^^ meta.field.publisher-ipi-name-number.cwr
+#                                                                                                 ^^^^^^^^^^^^^^ meta.field.submitter-agreement-number.cwr
+#                                                                                                               ^^^ meta.field.pr-affiliation-society-number.cwr
+#                                                                                                                  ^^^^^ meta.field.pr-ownership-share.cwr
+#                                                                                                                       ^^^ meta.field.mr-society.cwr
+#                                                                                                                          ^^^^^ meta.field.mr-ownership-share.cwr
+#                                                                                                                               ^^^ meta.field.sr-society.cwr
+#                                                                                                                                  ^^^^^ meta.field.sr-ownership-share.cwr
+SPT0000000000000003817344242      050001000000000I810  001
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^^ meta.field.interested-party-number.cwr
+#                           ^^^^^^ meta.field.constant.cwr
+#                                 ^^^^^ meta.field.pr-collection-share.cwr
+#                                      ^^^^^ meta.field.mr-collection-share.cwr
+#                                           ^^^^^ meta.field.sr-collection-share.cwr
+#                                                ^ meta.field.inclusion-exclusion-indicator.cwr
+#                                                 ^^^^ meta.field.tis-numeric-code.cwr
+#                                                     ^ meta.field.shares-change.cwr
+#                                                      ^^^ meta.field.sequence-number.cwr
+REC000000000000000420160603                                                            000236     UNDERTALE SOUNDTRACK                                        MATERIA COLLECTIVE                                          MCOL-0004         0841787181533USE831569698     MEGALOVANIA                                                                                                             TOBY FOX                                                    MATERIA COLLECTIVE
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^ meta.field.release-date.cwr
+#                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.constant.cwr
+#                                                                                      ^^^^^^ meta.field.release-duration.cwr
+#                                                                                            ^^^^^ meta.field.constant.cwr
+#                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.album-title.cwr
+#                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.album-label.cwr
+#                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^ meta.field.release-catalog-number.cwr
+#                                                                                                                                                                                                                                           ^^^^^^^^^^^^^ meta.field.ean.cwr
+#                                                                                                                                                                                                                                                        ^^^^^^^^^^^^ meta.field.isrc.cwr
+#                                                                                                                                                                                                                                                                    ^ meta.field.recording-format.cwr
+#                                                                                                                                                                                                                                                                     ^ meta.field.recording-technique.cwr
+#                                                                                                                                                                                                                                                                      ^^^ meta.field.media-type.cwr
+#                                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.recording-title.cwr
+#                                                                                                                                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.version-title.cwr
+#                                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.display-artist.cwr
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^ meta.field.record-label.cwr
+PER0000000000000015TOBY FOX
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^ meta.field.performing-artist-last-name.cwr
+ORN0000000000000032MULUNDERTALE                                                                  0000                                                             0000000000000000000000000                                                                                                000
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^ meta.field.intended-purpose.cwr
+#                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.production-title.cwr
+#                                                                                 ^^^^^^^^^^^^^^^ meta.field.cd-identifier.cwr
+#                                                                                                ^^^^ meta.field.cut-number.cwr
+#                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.library.cwr
+#                                                                                                                                                                ^ meta.field.bltvr.cwr
+#                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.filler.cwr
+#                                                                                                                                                                                          ^^^^^^^^^^^^ meta.field.production-number.cwr
+#                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.episode-title.cwr
+#                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^ meta.field.episode-number.cwr
+#                                                                                                                                                                                                                                                                                      ^^^^ meta.field.year-of-production.cwr
+#                                                                                                                                                                                                                                                                                          ^^^ meta.field.avi-society-code.cwr
+ALT0000000000000033MEGALOVANIA (FR UNDERTALE)                                  ATEN
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.alternate-title.cwr
+#                                                                              ^^ meta.field.title-type.cwr
+#                                                                                ^^ meta.field.language-code.cwr
+GRT0000000000001000000880000000000
+# <- meta.record.control.cwr meta.field.record-type.cwr
+#  ^^^^^ meta.field.group-id.cwr
+#       ^^^^^^^^ meta.field.transaction-count.cwr
+#               ^^^^^^^^ meta.field.record-count.cwr
+#                       ^^^ meta.field.currency-indicator.cwr
+#                          ^^^^^^^ meta.field.total-monetary-value.cwr
+TRL000010000000100000092
+# <- meta.record.control.cwr meta.field.record-type.cwr
+#  ^^^^^ meta.field.group-count.cwr
+#       ^^^^^^^^ meta.field.transaction-count.cwr
+#               ^^^^^^^^ meta.field.record-count.cwr
+ORN0000000011111111CCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEEEEEEEE5555GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGH                         999999999999KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK11111111111111111111MMMMNNN444444444444444PPPPPPPPPPPPQQQQRSSSSSSSSTUUUUUUUUUUUUUUUUUUUUV
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^ meta.field.intended-purpose.cwr
+#                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.production-title.cwr
+#                                                                                 ^^^^^^^^^^^^^^^ meta.field.cd-identifier.cwr
+#                                                                                                ^^^^ meta.field.cut-number.cwr
+#                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.library.cwr
+#                                                                                                                                                                ^ meta.field.bltvr.cwr
+#                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.filler.cwr
+#                                                                                                                                                                                          ^^^^^^^^^^^^ meta.field.production-number.cwr
+#                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.episode-title.cwr
+#                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^ meta.field.episode-number.cwr
+#                                                                                                                                                                                                                                                                                      ^^^^ meta.field.year-of-production.cwr
+#                                                                                                                                                                                                                                                                                          ^^^ meta.field.avi-society-code.cwr
+#                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^ meta.field.audio-visual-number.cwr
+#                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^ meta.field.isan.cwr
+#                                                                                                                                                                                                                                                                                                                        ^^^^ meta.field.v-isan-episode.cwr
+#                                                                                                                                                                                                                                                                                                                            ^ meta.field.v-isan-check-digit-1.cwr
+#                                                                                                                                                                                                                                                                                                                             ^^^^^^^^ meta.field.v-isan-version.cwr
+#                                                                                                                                                                                                                                                                                                                                     ^ meta.field.v-isan-check-digit-2.cwr
+#                                                                                                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^ meta.field.eidr.cwr
+#                                                                                                                                                                                                                                                                                                                                                          ^ meta.field.eidr-check-digit.cwr
+ORN0000000011111111CCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEEEEEEEE5555GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGHIIIIIIIIJJJJJJJJJJJJKKKKL222222222222NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN44444444444444444444PPPPQQQ777777777777777
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^ meta.field.intended-purpose.cwr
+#                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.production-title.cwr
+#                                                                                 ^^^^^^^^^^^^^^^ meta.field.cd-identifier.cwr
+#                                                                                                ^^^^ meta.field.cut-number.cwr
+#                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.library.cwr
+#                                                                                                                                                                ^ meta.field.bltvr.cwr
+#                                                                                                                                                                 ^^^^^^^^ meta.field.v-isan-version.cwr
+#                                                                                                                                                                         ^^^^^^^^^^^^ meta.field.isan.cwr
+#                                                                                                                                                                                     ^^^^ meta.field.v-isan-episode.cwr
+#                                                                                                                                                                                         ^ meta.field.v-isan-check-digit.cwr
+#                                                                                                                                                                                          ^^^^^^^^^^^^ meta.field.production-number.cwr
+#                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.episode-title.cwr
+#                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^ meta.field.episode-number.cwr
+#                                                                                                                                                                                                                                                                                      ^^^^ meta.field.year-of-production.cwr
+#                                                                                                                                                                                                                                                                                          ^^^ meta.field.avi-society-code.cwr
+#                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^ meta.field.audio-visual-number.cwr
+NAT0000000011111111CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDEE
+# <- meta.record.detail.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.title.cwr
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^ meta.field.title-type.cwr
+#                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^^ meta.field.language-code.cwr
+NWR0000000000000000MEGALOVANIA          
+# <- meta.record.transaction.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^^^^^^^^^^^^^^ meta.field.work-title.cwr
+NWR0000000000000000TITLE IS A SYMBOL
+#                  ^^^^^^^^^^^^^^^^^ entity.name.section.cwr
+#  ^^^^^^^^^^^^^^^^ comment.line.sequence.cwr
+XYZ0000000000000001UNKNOWN RECORD TYPE
+# <- - meta.record - meta.field
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.record - meta.field
+ NWR0000000000000000MEGALOVANIA                              
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.record - meta.field
+TRL000010000000100000092
+# <- meta.record.control.cwr keyword.control.record.cwr

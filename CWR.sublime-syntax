@@ -1,0 +1,3138 @@
+%YAML 1.2
+---
+# Sublime Text syntax for CISAC Common Works Registration files, CWR 2.1 and 2.2.
+# Generated from the cwrphp record definitions at https://github.com/seabass/cwrphp.
+# Every field carries a meta.field.<name>.cwr scope: put the caret on a value and press
+# Ctrl+Alt+Shift+P (Ctrl+Shift+P on macOS) to see which field it is.
+name: CWR (Common Works Registration)
+scope: text.cwr
+version: 2
+file_extensions:
+  - V21
+  - V22
+  - v21
+  - v22
+# A CWR header: HDR, the sender type (or the two leading digits of an 11-digit sender IPNN),
+# the sender ID and name, then the EDI standard version (01.10; some senders write 02.10).
+# Other CISAC EDI formats, such as IPI, also start with HDR but carry 01.00 there.
+first_line_match: '^HDR(?:PB|SO|AA|WR|[0-9]{2})[0-9 ]{9}.{45}0[12]\.[12]0'
+
+contexts:
+  main:
+    - match: '^(?:GRH)'
+      scope: meta.field.record-type.cwr keyword.control.record.cwr
+      push: [grh-record, grh-4]
+    - match: '^(?:GRT)'
+      scope: meta.field.record-type.cwr keyword.control.record.cwr
+      push: [grt-record, grt-4]
+    - match: '^(?:HDR)'
+      scope: meta.field.record-type.cwr keyword.control.record.cwr
+      push: [hdr-record, hdr-4]
+    - match: '^(?:TRL)'
+      scope: meta.field.record-type.cwr keyword.control.record.cwr
+      push: [trl-record, trl-4]
+    - match: '^(?:ACK)'
+      scope: meta.field.record-type.cwr entity.name.tag.record.cwr
+      push: [ack-record, ack-4]
+    - match: '^(?:AGR)'
+      scope: meta.field.record-type.cwr entity.name.tag.record.cwr
+      push: [agr-record, agr-4]
+    - match: '^(?:EXC|ISW|NWR|REV)'
+      scope: meta.field.record-type.cwr entity.name.tag.record.cwr
+      push: [nwr-rev-isw-exc-record, nwr-rev-isw-exc-4]
+    - match: '^(?:ALT)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [alt-record, alt-4]
+    - match: '^(?:ARI)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [ari-record, ari-4]
+    - match: '^(?:COM)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [com-record, com-4]
+    - match: '^(?:EWT)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [ewt-record, ewt-4]
+    - match: '^(?:IND)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [ind-record, ind-4]
+    - match: '^(?:INS)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [ins-record, ins-4]
+    - match: '^(?:IPA)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [ipa-record, ipa-4]
+    - match: '^(?:MSG)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [msg-record, msg-4]
+    - match: '^(?:NAT)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [nat-record, nat-4]
+    - match: '^(?:NCT)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [nct-record, nct-4]
+    - match: '^(?:NET)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [net-record, net-4]
+    - match: '^(?:NOW)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [now-record, now-4]
+    - match: '^(?:NPA)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [npa-record, npa-4]
+    - match: '^(?:NPN)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [npn-record, npn-4]
+    - match: '^(?:NPR)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [npr-record, npr-4]
+    - match: '^(?:NVT)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [nvt-record, nvt-4]
+    - match: '^(?:NWN)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [nwn-record, nwn-4]
+    - match: '^(?:ORN)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [orn-record, orn-4]
+    - match: '^(?:PER)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [per-record, per-4]
+    - match: '^(?:PWR)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [pwr-record, pwr-4]
+    - match: '^(?:REC)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [rec-record, rec-4]
+    - match: '^(?:OPT|SPT)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [spt-or-opt-record, spt-or-opt-4]
+    - match: '^(?:OPU|SPU)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [spu-or-opu-record, spu-or-opu-4]
+    - match: '^(?:OWR|SWR)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [swr-or-owr-record, swr-or-owr-4]
+    - match: '^(?:OWT|SWT)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [swt-or-owt-record, swt-or-owt-4]
+    - match: '^(?:TER)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [ter-record, ter-4]
+    - match: '^(?:VER)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [ver-record, ver-4]
+    - match: '^(?:XRF)'
+      scope: meta.field.record-type.cwr support.function.record.cwr
+      push: [xrf-record, xrf-4]
+
+  grh-record:
+    - meta_scope: meta.record.control.cwr
+    - match: ''
+      pop: true
+
+  grh-4:
+    - match: '.{1,3}'
+      scope: meta.field.transaction-type.cwr storage.type.lookup.cwr
+      set: grh-7
+    - match: '$'
+      pop: true
+
+  grh-7:
+    - match: '.{1,5}'
+      scope: meta.field.group-id.cwr constant.numeric.cwr
+      set: grh-12
+    - match: '$'
+      pop: true
+
+  grh-12:
+    - match: '.{1,5}'
+      scope: meta.field.version-number-for-this-transaction-type.cwr string.unquoted.cwr
+      set: grh-17
+    - match: '$'
+      pop: true
+
+  grh-17:
+    - match: '.{1,10}'
+      scope: meta.field.batch-request.cwr constant.numeric.cwr
+      set: grh-27
+    - match: '$'
+      pop: true
+
+  grh-27:
+    - match: '.{1,2}'
+      scope: meta.field.submission-distribution-type.cwr string.unquoted.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  grt-record:
+    - meta_scope: meta.record.control.cwr
+    - match: ''
+      pop: true
+
+  grt-4:
+    - match: '.{1,5}'
+      scope: meta.field.group-id.cwr constant.numeric.cwr
+      set: grt-9
+    - match: '$'
+      pop: true
+
+  grt-9:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-count.cwr support.constant.numeric.cwr
+      set: grt-17
+    - match: '$'
+      pop: true
+
+  grt-17:
+    - match: '.{1,8}'
+      scope: meta.field.record-count.cwr constant.numeric.cwr
+      set: grt-25
+    - match: '$'
+      pop: true
+
+  grt-25:
+    - match: '.{1,3}'
+      scope: meta.field.currency-indicator.cwr storage.type.lookup.cwr
+      set: grt-28
+    - match: '$'
+      pop: true
+
+  grt-28:
+    - match: '.{1,10}'
+      scope: meta.field.total-monetary-value.cwr constant.numeric.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  hdr-record:
+    - meta_scope: meta.record.control.cwr
+    - match: ''
+      pop: true
+
+  hdr-4:
+    - match: '.{1,2}'
+      scope: meta.field.sender-type.cwr string.unquoted.cwr
+      set: hdr-6
+    - match: '$'
+      pop: true
+
+  hdr-6:
+    - match: '.{1,9}'
+      scope: meta.field.sender-id.cwr constant.numeric.cwr
+      set: hdr-15
+    - match: '$'
+      pop: true
+
+  hdr-15:
+    - match: '.{1,45}'
+      scope: meta.field.sender-name.cwr string.unquoted.cwr
+      set: hdr-60
+    - match: '$'
+      pop: true
+
+  hdr-60:
+    - match: '.{1,5}'
+      scope: meta.field.edi-standard-version-number.cwr variable.parameter.cwr
+      set: hdr-65
+    - match: '$'
+      pop: true
+
+  hdr-65:
+    - match: '.{1,8}'
+      scope: meta.field.creation-date.cwr constant.numeric.date.cwr
+      set: hdr-73
+    - match: '$'
+      pop: true
+
+  hdr-73:
+    - match: '.{1,6}'
+      scope: meta.field.creation-time.cwr support.constant.time.cwr
+      set: hdr-79
+    - match: '$'
+      pop: true
+
+  hdr-79:
+    - match: '.{1,8}'
+      scope: meta.field.transmission-date.cwr constant.numeric.date.cwr
+      set: hdr-87
+    - match: '$'
+      pop: true
+
+  hdr-87:
+    - match: '.{1,15}'
+      scope: meta.field.character-set.cwr storage.type.lookup.cwr
+      set: hdr-102
+    - match: '$'
+      pop: true
+
+  hdr-102:
+    - match: '.{1,3}'
+      scope: meta.field.version.cwr string.unquoted.cwr
+      set: hdr-105
+    - match: '$'
+      pop: true
+
+  hdr-105:
+    - match: '.{1,3}'
+      scope: meta.field.revision.cwr constant.numeric.cwr
+      set: hdr-108
+    - match: '$'
+      pop: true
+
+  hdr-108:
+    - match: '.{1,30}'
+      scope: meta.field.software-package.cwr string.unquoted.cwr
+      set: hdr-138
+    - match: '$'
+      pop: true
+
+  hdr-138:
+    - match: '.{1,30}'
+      scope: meta.field.software-package-version.cwr variable.parameter.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  trl-record:
+    - meta_scope: meta.record.control.cwr
+    - match: ''
+      pop: true
+
+  trl-4:
+    - match: '.{1,5}'
+      scope: meta.field.group-count.cwr constant.numeric.cwr
+      set: trl-9
+    - match: '$'
+      pop: true
+
+  trl-9:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-count.cwr support.constant.numeric.cwr
+      set: trl-17
+    - match: '$'
+      pop: true
+
+  trl-17:
+    - match: '.{1,8}'
+      scope: meta.field.record-count.cwr constant.numeric.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  ack-record:
+    - meta_scope: meta.record.transaction.cwr
+    - match: ''
+      pop: true
+
+  ack-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: ack-12
+    - match: '$'
+      pop: true
+
+  ack-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: ack-20
+    - match: '$'
+      pop: true
+
+  ack-20:
+    - match: '.{1,8}'
+      scope: meta.field.creation-date.cwr constant.numeric.date.cwr
+      set: ack-28
+    - match: '$'
+      pop: true
+
+  ack-28:
+    - match: '.{1,6}'
+      scope: meta.field.creation-time.cwr support.constant.time.cwr
+      set: ack-34
+    - match: '$'
+      pop: true
+
+  ack-34:
+    - match: '.{1,5}'
+      scope: meta.field.original-group-id.cwr constant.numeric.cwr
+      set: ack-39
+    - match: '$'
+      pop: true
+
+  ack-39:
+    - match: '.{1,8}'
+      scope: meta.field.original-transaction-sequence-number.cwr support.constant.numeric.cwr
+      set: ack-47
+    - match: '$'
+      pop: true
+
+  ack-47:
+    - match: '.{1,3}'
+      scope: meta.field.original-transaction-type.cwr storage.type.lookup.cwr
+      set: ack-50
+    - match: '$'
+      pop: true
+
+  ack-50:
+    - match: '.{1,60}'
+      scope: meta.field.creation-title.cwr entity.name.section.cwr
+      set: ack-110
+    - match: '$'
+      pop: true
+
+  ack-110:
+    - match: '.{1,20}'
+      scope: meta.field.submitter-creation-number.cwr string.unquoted.cwr
+      set: ack-130
+    - match: '$'
+      pop: true
+
+  ack-130:
+    - match: '.{1,20}'
+      scope: meta.field.recipient-creation-number.cwr variable.parameter.cwr
+      set: ack-150
+    - match: '$'
+      pop: true
+
+  ack-150:
+    - match: '.{1,8}'
+      scope: meta.field.processing-date.cwr constant.numeric.date.cwr
+      set: ack-158
+    - match: '$'
+      pop: true
+
+  ack-158:
+    - match: '.{1,2}'
+      scope: meta.field.transaction-status.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  agr-record:
+    - meta_scope: meta.record.transaction.cwr
+    - match: ''
+      pop: true
+
+  agr-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: agr-12
+    - match: '$'
+      pop: true
+
+  agr-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: agr-20
+    - match: '$'
+      pop: true
+
+  agr-20:
+    - match: '.{1,14}'
+      scope: meta.field.submitter-agreement-number.cwr entity.name.section.cwr
+      set: agr-34
+    - match: '$'
+      pop: true
+
+  agr-34:
+    - match: '.{1,14}'
+      scope: meta.field.international-standard-agreement-code.cwr string.unquoted.cwr
+      set: agr-48
+    - match: '$'
+      pop: true
+
+  agr-48:
+    - match: '.{1,2}'
+      scope: meta.field.agreement-type.cwr storage.type.lookup.cwr
+      set: agr-50
+    - match: '$'
+      pop: true
+
+  agr-50:
+    - match: '.{1,8}'
+      scope: meta.field.agreement-date-start.cwr constant.numeric.date.cwr
+      set: agr-58
+    - match: '$'
+      pop: true
+
+  agr-58:
+    - match: '.{1,8}'
+      scope: meta.field.agreement-date-end.cwr support.constant.date.cwr
+      set: agr-66
+    - match: '$'
+      pop: true
+
+  agr-66:
+    - match: '.{1,8}'
+      scope: meta.field.retention-date-end.cwr constant.numeric.date.cwr
+      set: agr-74
+    - match: '$'
+      pop: true
+
+  agr-74:
+    - match: '.{1,1}'
+      scope: meta.field.prior-royalty-status.cwr storage.type.lookup.cwr
+      set: agr-75
+    - match: '$'
+      pop: true
+
+  agr-75:
+    - match: '.{1,8}'
+      scope: meta.field.prior-royalty-start-date.cwr constant.numeric.date.cwr
+      set: agr-83
+    - match: '$'
+      pop: true
+
+  agr-83:
+    - match: '.{1,1}'
+      scope: meta.field.post-term-collection-status.cwr string.unquoted.cwr
+      set: agr-84
+    - match: '$'
+      pop: true
+
+  agr-84:
+    - match: '.{1,8}'
+      scope: meta.field.post-term-collection-end-date.cwr constant.numeric.date.cwr
+      set: agr-92
+    - match: '$'
+      pop: true
+
+  agr-92:
+    - match: '.{1,8}'
+      scope: meta.field.date-of-signature-of-agreement.cwr support.constant.date.cwr
+      set: agr-100
+    - match: '$'
+      pop: true
+
+  agr-100:
+    - match: '.{1,5}'
+      scope: meta.field.number-of-works.cwr constant.numeric.cwr
+      set: agr-105
+    - match: '$'
+      pop: true
+
+  agr-105:
+    - match: '.{1,1}'
+      scope: meta.field.sales-manufacture-clause-date.cwr storage.type.lookup.cwr
+      set: agr-106
+    - match: '$'
+      pop: true
+
+  agr-106:
+    - match: '.{1,1}'
+      scope: meta.field.shares-change.cwr constant.language.boolean.cwr
+      set: agr-107
+    - match: '$'
+      pop: true
+
+  agr-107:
+    - match: '.{1,1}'
+      scope: meta.field.advance-given.cwr keyword.operator.word.boolean.cwr
+      set: agr-108
+    - match: '$'
+      pop: true
+
+  agr-108:
+    - match: '.{1,14}'
+      scope: meta.field.society-assigned-agreement-number.cwr string.unquoted.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-record:
+    - meta_scope: meta.record.transaction.cwr
+    - match: ''
+      pop: true
+
+  nwr-rev-isw-exc-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: nwr-rev-isw-exc-12
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: nwr-rev-isw-exc-20
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-20:
+    - match: '.{1,60}'
+      scope: meta.field.work-title.cwr entity.name.section.cwr
+      set: nwr-rev-isw-exc-80
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-80:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: nwr-rev-isw-exc-82
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-82:
+    - match: '.{1,14}'
+      scope: meta.field.submitter-work-number.cwr string.unquoted.cwr
+      set: nwr-rev-isw-exc-96
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-96:
+    - match: '.{1,11}'
+      scope: meta.field.iswc.cwr variable.parameter.cwr
+      set: nwr-rev-isw-exc-107
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-107:
+    - match: '.{1,8}'
+      scope: meta.field.copyright-date.cwr constant.numeric.date.cwr
+      set: nwr-rev-isw-exc-115
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-115:
+    - match: '.{1,12}'
+      scope: meta.field.copyright-number.cwr string.unquoted.cwr
+      set: nwr-rev-isw-exc-127
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-127:
+    - match: '.{1,3}'
+      scope: meta.field.musical-work-distribution.cwr storage.type.lookup.cwr
+      set: nwr-rev-isw-exc-130
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-130:
+    - match: '.{1,6}'
+      scope: meta.field.duration.cwr constant.numeric.time.cwr
+      set: nwr-rev-isw-exc-136
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-136:
+    - match: '.{1,1}'
+      scope: meta.field.recorded-indicator.cwr keyword.operator.word.flag.cwr
+      set: nwr-rev-isw-exc-137
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-137:
+    - match: '.{1,3}'
+      scope: meta.field.text-music-relationship.cwr storage.type.lookup.cwr
+      set: nwr-rev-isw-exc-140
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-140:
+    - match: '.{1,3}'
+      scope: meta.field.composite-type.cwr variable.language.lookup.cwr
+      set: nwr-rev-isw-exc-143
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-143:
+    - match: '.{1,3}'
+      scope: meta.field.version-type.cwr storage.type.lookup.cwr
+      set: nwr-rev-isw-exc-146
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-146:
+    - match: '.{1,3}'
+      scope: meta.field.excerpt-type.cwr variable.language.lookup.cwr
+      set: nwr-rev-isw-exc-149
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-149:
+    - match: '.{1,3}'
+      scope: meta.field.music-arrangement.cwr storage.type.lookup.cwr
+      set: nwr-rev-isw-exc-152
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-152:
+    - match: '.{1,3}'
+      scope: meta.field.lyric-adaptation.cwr variable.language.lookup.cwr
+      set: nwr-rev-isw-exc-155
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-155:
+    - match: '.{1,30}'
+      scope: meta.field.contact-name.cwr string.unquoted.cwr
+      set: nwr-rev-isw-exc-185
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-185:
+    - match: '.{1,10}'
+      scope: meta.field.contact-id.cwr variable.parameter.cwr
+      set: nwr-rev-isw-exc-195
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-195:
+    - match: '.{1,2}'
+      scope: meta.field.cwr-work-type.cwr storage.type.lookup.cwr
+      set: nwr-rev-isw-exc-197
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-197:
+    - match: '.{1,1}'
+      scope: meta.field.grand-rights-ind.cwr constant.language.boolean.cwr
+      set: nwr-rev-isw-exc-198
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-198:
+    - match: '.{1,3}'
+      scope: meta.field.composite-component-count.cwr support.constant.numeric.cwr
+      set: nwr-rev-isw-exc-201
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-201:
+    - match: '.{1,8}'
+      scope: meta.field.date-of-publication-of-printed-edition.cwr constant.numeric.date.cwr
+      set: nwr-rev-isw-exc-209
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-209:
+    - match: '.{1,1}'
+      scope: meta.field.exceptional-clause.cwr keyword.operator.word.flag.cwr
+      set: nwr-rev-isw-exc-210
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-210:
+    - match: '.{1,25}'
+      scope: meta.field.opus-number.cwr string.unquoted.cwr
+      set: nwr-rev-isw-exc-235
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-235:
+    - match: '.{1,25}'
+      scope: meta.field.catalogue-number.cwr variable.parameter.cwr
+      set: nwr-rev-isw-exc-260
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-260:
+    - match: '.{1,1}'
+      scope: meta.field.priority-flag.cwr constant.language.flag.cwr
+      set: nwr-rev-isw-exc-261
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-261:
+    - match: '.{1,1}'
+      scope: meta.field.revocation-indicator.cwr keyword.operator.word.boolean.cwr
+      set: nwr-rev-isw-exc-262
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-262:
+    - match: '.{1,3}'
+      scope: meta.field.revocation-reason.cwr storage.type.lookup.cwr
+      set: nwr-rev-isw-exc-265
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-265:
+    - match: '.{1,1}'
+      scope: meta.field.anomalous-work-indicator.cwr constant.language.boolean.cwr
+      set: nwr-rev-isw-exc-266
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-266:
+    - match: '.{1,3}'
+      scope: meta.field.anomalous-work-reason.cwr storage.type.lookup.cwr
+      set: nwr-rev-isw-exc-269
+    - match: '$'
+      pop: true
+
+  nwr-rev-isw-exc-269:
+    - match: '.{1,1}'
+      scope: meta.field.ai-indicator.cwr variable.language.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  alt-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  alt-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: alt-12
+    - match: '$'
+      pop: true
+
+  alt-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: alt-20
+    - match: '$'
+      pop: true
+
+  alt-20:
+    - match: '.{1,60}'
+      scope: meta.field.alternate-title.cwr string.unquoted.cwr
+      set: alt-80
+    - match: '$'
+      pop: true
+
+  alt-80:
+    - match: '.{1,2}'
+      scope: meta.field.title-type.cwr storage.type.lookup.cwr
+      set: alt-82
+    - match: '$'
+      pop: true
+
+  alt-82:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr variable.language.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  ari-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  ari-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: ari-12
+    - match: '$'
+      pop: true
+
+  ari-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: ari-20
+    - match: '$'
+      pop: true
+
+  ari-20:
+    - match: '.{1,3}'
+      scope: meta.field.society-number.cwr storage.type.lookup.cwr
+      set: ari-23
+    - match: '$'
+      pop: true
+
+  ari-23:
+    - match: '.{1,14}'
+      scope: meta.field.work-number.cwr string.unquoted.cwr
+      set: ari-37
+    - match: '$'
+      pop: true
+
+  ari-37:
+    - match: '.{1,3}'
+      scope: meta.field.type-of-right.cwr storage.type.lookup.cwr
+      set: ari-40
+    - match: '$'
+      pop: true
+
+  ari-40:
+    - match: '.{1,2}'
+      scope: meta.field.subject-code.cwr variable.language.lookup.cwr
+      set: ari-42
+    - match: '$'
+      pop: true
+
+  ari-42:
+    - match: '.{1,80}'
+      scope: meta.field.note.cwr string.unquoted.cwr
+      set: ari-42-part2
+    - match: '$'
+      pop: true
+
+  ari-42-part2:
+    - match: '.{1,80}'
+      scope: meta.field.note.cwr string.unquoted.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  com-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  com-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: com-12
+    - match: '$'
+      pop: true
+
+  com-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: com-20
+    - match: '$'
+      pop: true
+
+  com-20:
+    - match: '.{1,60}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: com-80
+    - match: '$'
+      pop: true
+
+  com-80:
+    - match: '.{1,11}'
+      scope: meta.field.iswc-of-component.cwr variable.parameter.cwr
+      set: com-91
+    - match: '$'
+      pop: true
+
+  com-91:
+    - match: '.{1,14}'
+      scope: meta.field.submitter-work-number.cwr string.unquoted.cwr
+      set: com-105
+    - match: '$'
+      pop: true
+
+  com-105:
+    - match: '.{1,6}'
+      scope: meta.field.duration.cwr constant.numeric.time.cwr
+      set: com-111
+    - match: '$'
+      pop: true
+
+  com-111:
+    - match: '.{1,45}'
+      scope: meta.field.writer-1-last-name.cwr string.unquoted.cwr
+      set: com-156
+    - match: '$'
+      pop: true
+
+  com-156:
+    - match: '.{1,30}'
+      scope: meta.field.writer-1-first-name.cwr variable.parameter.cwr
+      set: com-186
+    - match: '$'
+      pop: true
+
+  com-186:
+    - match: '.{1,11}'
+      scope: meta.field.writer-1-ipi-name-number.cwr storage.type.lookup.cwr
+      set: com-197
+    - match: '$'
+      pop: true
+
+  com-197:
+    - match: '.{1,45}'
+      scope: meta.field.writer-2-last-name.cwr string.unquoted.cwr
+      set: com-242
+    - match: '$'
+      pop: true
+
+  com-242:
+    - match: '.{1,30}'
+      scope: meta.field.writer-2-first-name.cwr variable.parameter.cwr
+      set: com-272
+    - match: '$'
+      pop: true
+
+  com-272:
+    - match: '.{1,11}'
+      scope: meta.field.writer-2-ipi-name-number.cwr storage.type.lookup.cwr
+      set: com-283
+    - match: '$'
+      pop: true
+
+  com-283:
+    - match: '.{1,13}'
+      scope: meta.field.writer-1-ipi-base-number.cwr variable.language.lookup.cwr
+      set: com-296
+    - match: '$'
+      pop: true
+
+  com-296:
+    - match: '.{1,13}'
+      scope: meta.field.writer-2-ipi-base-number.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  ewt-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  ewt-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: ewt-12
+    - match: '$'
+      pop: true
+
+  ewt-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: ewt-20
+    - match: '$'
+      pop: true
+
+  ewt-20:
+    - match: '.{1,60}'
+      scope: meta.field.work-title.cwr string.unquoted.cwr
+      set: ewt-80
+    - match: '$'
+      pop: true
+
+  ewt-80:
+    - match: '.{1,11}'
+      scope: meta.field.iswc.cwr variable.parameter.cwr
+      set: ewt-91
+    - match: '$'
+      pop: true
+
+  ewt-91:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: ewt-93
+    - match: '$'
+      pop: true
+
+  ewt-93:
+    - match: '.{1,45}'
+      scope: meta.field.writer-1-last-name.cwr string.unquoted.cwr
+      set: ewt-138
+    - match: '$'
+      pop: true
+
+  ewt-138:
+    - match: '.{1,30}'
+      scope: meta.field.writer-1-first-name.cwr variable.parameter.cwr
+      set: ewt-168
+    - match: '$'
+      pop: true
+
+  ewt-168:
+    - match: '.{1,60}'
+      scope: meta.field.source.cwr string.unquoted.cwr
+      set: ewt-228
+    - match: '$'
+      pop: true
+
+  ewt-228:
+    - match: '.{1,11}'
+      scope: meta.field.writer-1-ipi-name-number.cwr storage.type.lookup.cwr
+      set: ewt-239
+    - match: '$'
+      pop: true
+
+  ewt-239:
+    - match: '.{1,13}'
+      scope: meta.field.writer-1-ipi-base-number.cwr variable.language.lookup.cwr
+      set: ewt-252
+    - match: '$'
+      pop: true
+
+  ewt-252:
+    - match: '.{1,45}'
+      scope: meta.field.writer-2-last-name.cwr string.unquoted.cwr
+      set: ewt-297
+    - match: '$'
+      pop: true
+
+  ewt-297:
+    - match: '.{1,30}'
+      scope: meta.field.writer-2-first-name.cwr variable.parameter.cwr
+      set: ewt-327
+    - match: '$'
+      pop: true
+
+  ewt-327:
+    - match: '.{1,11}'
+      scope: meta.field.writer-2-ipi-name-number.cwr storage.type.lookup.cwr
+      set: ewt-338
+    - match: '$'
+      pop: true
+
+  ewt-338:
+    - match: '.{1,13}'
+      scope: meta.field.writer-2-ipi-base-number.cwr variable.language.lookup.cwr
+      set: ewt-351
+    - match: '$'
+      pop: true
+
+  ewt-351:
+    - match: '.{1,14}'
+      scope: meta.field.submitter-work-number.cwr string.unquoted.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  ind-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  ind-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: ind-12
+    - match: '$'
+      pop: true
+
+  ind-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: ind-20
+    - match: '$'
+      pop: true
+
+  ind-20:
+    - match: '.{1,3}'
+      scope: meta.field.instrument-code.cwr storage.type.lookup.cwr
+      set: ind-23
+    - match: '$'
+      pop: true
+
+  ind-23:
+    - match: '.{1,3}'
+      scope: meta.field.number-of-players.cwr constant.numeric.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  ins-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  ins-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: ins-12
+    - match: '$'
+      pop: true
+
+  ins-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: ins-20
+    - match: '$'
+      pop: true
+
+  ins-20:
+    - match: '.{1,3}'
+      scope: meta.field.number-of-voices.cwr constant.numeric.cwr
+      set: ins-23
+    - match: '$'
+      pop: true
+
+  ins-23:
+    - match: '.{1,3}'
+      scope: meta.field.standard-instrumentation-type.cwr storage.type.lookup.cwr
+      set: ins-26
+    - match: '$'
+      pop: true
+
+  ins-26:
+    - match: '.{1,50}'
+      scope: meta.field.instrumentation-description.cwr string.unquoted.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  ipa-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  ipa-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: ipa-12
+    - match: '$'
+      pop: true
+
+  ipa-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: ipa-20
+    - match: '$'
+      pop: true
+
+  ipa-20:
+    - match: '.{1,2}'
+      scope: meta.field.agreement-role-code.cwr storage.type.lookup.cwr
+      set: ipa-22
+    - match: '$'
+      pop: true
+
+  ipa-22:
+    - match: '.{1,11}'
+      scope: meta.field.interested-party-ipi-name-number.cwr variable.language.lookup.cwr
+      set: ipa-33
+    - match: '$'
+      pop: true
+
+  ipa-33:
+    - match: '.{1,13}'
+      scope: meta.field.ipi-base-number.cwr storage.type.lookup.cwr
+      set: ipa-46
+    - match: '$'
+      pop: true
+
+  ipa-46:
+    - match: '.{1,9}'
+      scope: meta.field.interested-party-number.cwr string.unquoted.cwr
+      set: ipa-55
+    - match: '$'
+      pop: true
+
+  ipa-55:
+    - match: '.{1,45}'
+      scope: meta.field.interested-party-last-name.cwr variable.parameter.cwr
+      set: ipa-100
+    - match: '$'
+      pop: true
+
+  ipa-100:
+    - match: '.{1,30}'
+      scope: meta.field.interested-party-first-name.cwr string.unquoted.cwr
+      set: ipa-130
+    - match: '$'
+      pop: true
+
+  ipa-130:
+    - match: '.{1,3}'
+      scope: meta.field.pr-affiliation-society.cwr storage.type.lookup.cwr
+      set: ipa-133
+    - match: '$'
+      pop: true
+
+  ipa-133:
+    - match: '.{1,5}'
+      scope: meta.field.pr-share.cwr constant.numeric.cwr
+      set: ipa-138
+    - match: '$'
+      pop: true
+
+  ipa-138:
+    - match: '.{1,3}'
+      scope: meta.field.mr-affiliation-society.cwr storage.type.lookup.cwr
+      set: ipa-141
+    - match: '$'
+      pop: true
+
+  ipa-141:
+    - match: '.{1,5}'
+      scope: meta.field.mr-share.cwr constant.numeric.cwr
+      set: ipa-146
+    - match: '$'
+      pop: true
+
+  ipa-146:
+    - match: '.{1,3}'
+      scope: meta.field.sr-affiliation-society.cwr storage.type.lookup.cwr
+      set: ipa-149
+    - match: '$'
+      pop: true
+
+  ipa-149:
+    - match: '.{1,5}'
+      scope: meta.field.sr-share.cwr constant.numeric.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  msg-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  msg-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: msg-12
+    - match: '$'
+      pop: true
+
+  msg-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: msg-20
+    - match: '$'
+      pop: true
+
+  msg-20:
+    - match: '.{1,1}'
+      scope: meta.field.message-type.cwr storage.type.lookup.cwr
+      set: msg-21
+    - match: '$'
+      pop: true
+
+  msg-21:
+    - match: '.{1,8}'
+      scope: meta.field.original-record-sequence-number.cwr constant.numeric.cwr
+      set: msg-29
+    - match: '$'
+      pop: true
+
+  msg-29:
+    - match: '.{1,3}'
+      scope: meta.field.original-record-type.cwr string.unquoted.cwr
+      set: msg-32
+    - match: '$'
+      pop: true
+
+  msg-32:
+    - match: '.{1,1}'
+      scope: meta.field.message-level.cwr storage.type.lookup.cwr
+      set: msg-33
+    - match: '$'
+      pop: true
+
+  msg-33:
+    - match: '.{1,3}'
+      scope: meta.field.validation-number.cwr string.unquoted.cwr
+      set: msg-36
+    - match: '$'
+      pop: true
+
+  msg-36:
+    - match: '.{1,80}'
+      scope: meta.field.message-text.cwr variable.parameter.cwr
+      set: msg-36-part2
+    - match: '$'
+      pop: true
+
+  msg-36-part2:
+    - match: '.{1,70}'
+      scope: meta.field.message-text.cwr variable.parameter.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  nat-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  nat-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: nat-12
+    - match: '$'
+      pop: true
+
+  nat-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: nat-20
+    - match: '$'
+      pop: true
+
+  nat-20:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nat-20-part2
+    - match: '$'
+      pop: true
+
+  nat-20-part2:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nat-20-part3
+    - match: '$'
+      pop: true
+
+  nat-20-part3:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nat-20-part4
+    - match: '$'
+      pop: true
+
+  nat-20-part4:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nat-20-part5
+    - match: '$'
+      pop: true
+
+  nat-20-part5:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nat-20-part6
+    - match: '$'
+      pop: true
+
+  nat-20-part6:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nat-20-part7
+    - match: '$'
+      pop: true
+
+  nat-20-part7:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nat-20-part8
+    - match: '$'
+      pop: true
+
+  nat-20-part8:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nat-660
+    - match: '$'
+      pop: true
+
+  nat-660:
+    - match: '.{1,2}'
+      scope: meta.field.title-type.cwr storage.type.lookup.cwr
+      set: nat-662
+    - match: '$'
+      pop: true
+
+  nat-662:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr variable.language.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  nct-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  nct-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: nct-12
+    - match: '$'
+      pop: true
+
+  nct-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: nct-20
+    - match: '$'
+      pop: true
+
+  nct-20:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nct-20-part2
+    - match: '$'
+      pop: true
+
+  nct-20-part2:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nct-20-part3
+    - match: '$'
+      pop: true
+
+  nct-20-part3:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nct-20-part4
+    - match: '$'
+      pop: true
+
+  nct-20-part4:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nct-20-part5
+    - match: '$'
+      pop: true
+
+  nct-20-part5:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nct-20-part6
+    - match: '$'
+      pop: true
+
+  nct-20-part6:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nct-20-part7
+    - match: '$'
+      pop: true
+
+  nct-20-part7:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nct-20-part8
+    - match: '$'
+      pop: true
+
+  nct-20-part8:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nct-660
+    - match: '$'
+      pop: true
+
+  nct-660:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  net-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  net-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: net-12
+    - match: '$'
+      pop: true
+
+  net-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: net-20
+    - match: '$'
+      pop: true
+
+  net-20:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: net-20-part2
+    - match: '$'
+      pop: true
+
+  net-20-part2:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: net-20-part3
+    - match: '$'
+      pop: true
+
+  net-20-part3:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: net-20-part4
+    - match: '$'
+      pop: true
+
+  net-20-part4:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: net-20-part5
+    - match: '$'
+      pop: true
+
+  net-20-part5:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: net-20-part6
+    - match: '$'
+      pop: true
+
+  net-20-part6:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: net-20-part7
+    - match: '$'
+      pop: true
+
+  net-20-part7:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: net-20-part8
+    - match: '$'
+      pop: true
+
+  net-20-part8:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: net-660
+    - match: '$'
+      pop: true
+
+  net-660:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  now-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  now-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: now-12
+    - match: '$'
+      pop: true
+
+  now-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: now-20
+    - match: '$'
+      pop: true
+
+  now-20:
+    - match: '.{1,80}'
+      scope: meta.field.writer-last-name.cwr string.unquoted.cwr
+      set: now-20-part2
+    - match: '$'
+      pop: true
+
+  now-20-part2:
+    - match: '.{1,80}'
+      scope: meta.field.writer-last-name.cwr string.unquoted.cwr
+      set: now-180
+    - match: '$'
+      pop: true
+
+  now-180:
+    - match: '.{1,80}'
+      scope: meta.field.writer-first-name.cwr variable.parameter.cwr
+      set: now-180-part2
+    - match: '$'
+      pop: true
+
+  now-180-part2:
+    - match: '.{1,80}'
+      scope: meta.field.writer-first-name.cwr variable.parameter.cwr
+      set: now-340
+    - match: '$'
+      pop: true
+
+  now-340:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: now-342
+    - match: '$'
+      pop: true
+
+  now-342:
+    - match: '.{1,1}'
+      scope: meta.field.writer-position.cwr variable.language.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  npa-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  npa-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: npa-12
+    - match: '$'
+      pop: true
+
+  npa-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: npa-20
+    - match: '$'
+      pop: true
+
+  npa-20:
+    - match: '.{1,9}'
+      scope: meta.field.interested-party-number.cwr string.unquoted.cwr
+      set: npa-29
+    - match: '$'
+      pop: true
+
+  npa-29:
+    - match: '.{1,80}'
+      scope: meta.field.interested-party-name.cwr variable.parameter.cwr
+      set: npa-29-part2
+    - match: '$'
+      pop: true
+
+  npa-29-part2:
+    - match: '.{1,80}'
+      scope: meta.field.interested-party-name.cwr variable.parameter.cwr
+      set: npa-189
+    - match: '$'
+      pop: true
+
+  npa-189:
+    - match: '.{1,80}'
+      scope: meta.field.interested-party-writer-first-name.cwr string.unquoted.cwr
+      set: npa-189-part2
+    - match: '$'
+      pop: true
+
+  npa-189-part2:
+    - match: '.{1,80}'
+      scope: meta.field.interested-party-writer-first-name.cwr string.unquoted.cwr
+      set: npa-349
+    - match: '$'
+      pop: true
+
+  npa-349:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  npn-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  npn-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: npn-12
+    - match: '$'
+      pop: true
+
+  npn-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: npn-20
+    - match: '$'
+      pop: true
+
+  npn-20:
+    - match: '.{1,2}'
+      scope: meta.field.publisher-sequence-number.cwr constant.numeric.cwr
+      set: npn-22
+    - match: '$'
+      pop: true
+
+  npn-22:
+    - match: '.{1,9}'
+      scope: meta.field.interested-party-number.cwr string.unquoted.cwr
+      set: npn-31
+    - match: '$'
+      pop: true
+
+  npn-31:
+    - match: '.{1,80}'
+      scope: meta.field.publisher-name.cwr variable.parameter.cwr
+      set: npn-31-part2
+    - match: '$'
+      pop: true
+
+  npn-31-part2:
+    - match: '.{1,80}'
+      scope: meta.field.publisher-name.cwr variable.parameter.cwr
+      set: npn-31-part3
+    - match: '$'
+      pop: true
+
+  npn-31-part3:
+    - match: '.{1,80}'
+      scope: meta.field.publisher-name.cwr variable.parameter.cwr
+      set: npn-31-part4
+    - match: '$'
+      pop: true
+
+  npn-31-part4:
+    - match: '.{1,80}'
+      scope: meta.field.publisher-name.cwr variable.parameter.cwr
+      set: npn-31-part5
+    - match: '$'
+      pop: true
+
+  npn-31-part5:
+    - match: '.{1,80}'
+      scope: meta.field.publisher-name.cwr variable.parameter.cwr
+      set: npn-31-part6
+    - match: '$'
+      pop: true
+
+  npn-31-part6:
+    - match: '.{1,80}'
+      scope: meta.field.publisher-name.cwr variable.parameter.cwr
+      set: npn-511
+    - match: '$'
+      pop: true
+
+  npn-511:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  npr-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  npr-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: npr-12
+    - match: '$'
+      pop: true
+
+  npr-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: npr-20
+    - match: '$'
+      pop: true
+
+  npr-20:
+    - match: '.{1,80}'
+      scope: meta.field.performing-artist-name.cwr string.unquoted.cwr
+      set: npr-20-part2
+    - match: '$'
+      pop: true
+
+  npr-20-part2:
+    - match: '.{1,80}'
+      scope: meta.field.performing-artist-name.cwr string.unquoted.cwr
+      set: npr-180
+    - match: '$'
+      pop: true
+
+  npr-180:
+    - match: '.{1,80}'
+      scope: meta.field.performing-artist-first-name.cwr variable.parameter.cwr
+      set: npr-180-part2
+    - match: '$'
+      pop: true
+
+  npr-180-part2:
+    - match: '.{1,80}'
+      scope: meta.field.performing-artist-first-name.cwr variable.parameter.cwr
+      set: npr-340
+    - match: '$'
+      pop: true
+
+  npr-340:
+    - match: '.{1,11}'
+      scope: meta.field.performing-artist-ipi-name-number.cwr storage.type.lookup.cwr
+      set: npr-351
+    - match: '$'
+      pop: true
+
+  npr-351:
+    - match: '.{1,13}'
+      scope: meta.field.performing-artist-ipi-base-number.cwr variable.language.lookup.cwr
+      set: npr-364
+    - match: '$'
+      pop: true
+
+  npr-364:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: npr-366
+    - match: '$'
+      pop: true
+
+  npr-366:
+    - match: '.{1,2}'
+      scope: meta.field.performance-language.cwr variable.language.lookup.cwr
+      set: npr-368
+    - match: '$'
+      pop: true
+
+  npr-368:
+    - match: '.{1,3}'
+      scope: meta.field.performance-dialect.cwr string.unquoted.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  nvt-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  nvt-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: nvt-12
+    - match: '$'
+      pop: true
+
+  nvt-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: nvt-20
+    - match: '$'
+      pop: true
+
+  nvt-20:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nvt-20-part2
+    - match: '$'
+      pop: true
+
+  nvt-20-part2:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nvt-20-part3
+    - match: '$'
+      pop: true
+
+  nvt-20-part3:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nvt-20-part4
+    - match: '$'
+      pop: true
+
+  nvt-20-part4:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nvt-20-part5
+    - match: '$'
+      pop: true
+
+  nvt-20-part5:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nvt-20-part6
+    - match: '$'
+      pop: true
+
+  nvt-20-part6:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nvt-20-part7
+    - match: '$'
+      pop: true
+
+  nvt-20-part7:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nvt-20-part8
+    - match: '$'
+      pop: true
+
+  nvt-20-part8:
+    - match: '.{1,80}'
+      scope: meta.field.title.cwr string.unquoted.cwr
+      set: nvt-660
+    - match: '$'
+      pop: true
+
+  nvt-660:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  nwn-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  nwn-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: nwn-12
+    - match: '$'
+      pop: true
+
+  nwn-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: nwn-20
+    - match: '$'
+      pop: true
+
+  nwn-20:
+    - match: '.{1,9}'
+      scope: meta.field.interested-party-number.cwr string.unquoted.cwr
+      set: nwn-29
+    - match: '$'
+      pop: true
+
+  nwn-29:
+    - match: '.{1,80}'
+      scope: meta.field.writer-last-name.cwr variable.parameter.cwr
+      set: nwn-29-part2
+    - match: '$'
+      pop: true
+
+  nwn-29-part2:
+    - match: '.{1,80}'
+      scope: meta.field.writer-last-name.cwr variable.parameter.cwr
+      set: nwn-189
+    - match: '$'
+      pop: true
+
+  nwn-189:
+    - match: '.{1,80}'
+      scope: meta.field.writer-first-name.cwr string.unquoted.cwr
+      set: nwn-189-part2
+    - match: '$'
+      pop: true
+
+  nwn-189-part2:
+    - match: '.{1,80}'
+      scope: meta.field.writer-first-name.cwr string.unquoted.cwr
+      set: nwn-349
+    - match: '$'
+      pop: true
+
+  nwn-349:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  orn-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  orn-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: orn-12
+    - match: '$'
+      pop: true
+
+  orn-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: orn-20
+    - match: '$'
+      pop: true
+
+  orn-20:
+    - match: '.{1,3}'
+      scope: meta.field.intended-purpose.cwr storage.type.lookup.cwr
+      set: orn-23
+    - match: '$'
+      pop: true
+
+  orn-23:
+    - match: '.{1,60}'
+      scope: meta.field.production-title.cwr string.unquoted.cwr
+      set: orn-83
+    - match: '$'
+      pop: true
+
+  orn-83:
+    - match: '.{1,15}'
+      scope: meta.field.cd-identifier.cwr variable.parameter.cwr
+      set: orn-98
+    - match: '$'
+      pop: true
+
+  orn-98:
+    - match: '.{1,4}'
+      scope: meta.field.cut-number.cwr constant.numeric.cwr
+      set: orn-102
+    - match: '$'
+      pop: true
+
+  orn-102:
+    - match: '.{1,60}'
+      scope: meta.field.library.cwr string.unquoted.cwr
+      set: orn-162
+    - match: '$'
+      pop: true
+
+  orn-162:
+    - match: '.{1,1}'
+      scope: meta.field.bltvr.cwr variable.parameter.cwr
+      set: orn-163
+    - match: '$'
+      pop: true
+
+  orn-163:
+    # CWR 2.2: filler (the identifiers moved to 302-348). Also matches an empty CWR 2.1 V-ISAN.
+    - match: '[ 0]{25}'
+      scope: meta.field.filler.cwr
+      set: orn-188
+    # CWR 2.1: V-ISAN Version, ISAN, Episode and Check Digit
+    - match: '.{1,8}'
+      scope: meta.field.v-isan-version.cwr constant.numeric.cwr
+      set: orn-v21-171
+    - match: '$'
+      pop: true
+
+  orn-v21-171:
+    - match: '.{1,12}'
+      scope: meta.field.isan.cwr support.constant.numeric.cwr
+      set: orn-v21-183
+    - match: '$'
+      pop: true
+
+  orn-v21-183:
+    - match: '.{1,4}'
+      scope: meta.field.v-isan-episode.cwr constant.numeric.cwr
+      set: orn-v21-187
+    - match: '$'
+      pop: true
+
+  orn-v21-187:
+    - match: '.{1,1}'
+      scope: meta.field.v-isan-check-digit.cwr support.constant.numeric.cwr
+      set: orn-188
+    - match: '$'
+      pop: true
+
+  orn-188:
+    - match: '.{1,12}'
+      scope: meta.field.production-number.cwr string.unquoted.cwr
+      set: orn-200
+    - match: '$'
+      pop: true
+
+  orn-200:
+    - match: '.{1,60}'
+      scope: meta.field.episode-title.cwr variable.parameter.cwr
+      set: orn-260
+    - match: '$'
+      pop: true
+
+  orn-260:
+    - match: '.{1,20}'
+      scope: meta.field.episode-number.cwr string.unquoted.cwr
+      set: orn-280
+    - match: '$'
+      pop: true
+
+  orn-280:
+    - match: '.{1,4}'
+      scope: meta.field.year-of-production.cwr constant.numeric.cwr
+      set: orn-284
+    - match: '$'
+      pop: true
+
+  orn-284:
+    - match: '.{1,3}'
+      scope: meta.field.avi-society-code.cwr support.constant.numeric.cwr
+      set: orn-287
+    - match: '$'
+      pop: true
+
+  orn-287:
+    - match: '.{1,15}'
+      scope: meta.field.audio-visual-number.cwr string.unquoted.cwr
+      set: orn-302
+    - match: '$'
+      pop: true
+
+  orn-302:
+    - match: '.{1,12}'
+      scope: meta.field.isan.cwr variable.parameter.cwr
+      set: orn-314
+    - match: '$'
+      pop: true
+
+  orn-314:
+    - match: '.{1,4}'
+      scope: meta.field.v-isan-episode.cwr string.unquoted.cwr
+      set: orn-318
+    - match: '$'
+      pop: true
+
+  orn-318:
+    - match: '.{1,1}'
+      scope: meta.field.v-isan-check-digit-1.cwr variable.parameter.cwr
+      set: orn-319
+    - match: '$'
+      pop: true
+
+  orn-319:
+    - match: '.{1,8}'
+      scope: meta.field.v-isan-version.cwr string.unquoted.cwr
+      set: orn-327
+    - match: '$'
+      pop: true
+
+  orn-327:
+    - match: '.{1,1}'
+      scope: meta.field.v-isan-check-digit-2.cwr variable.parameter.cwr
+      set: orn-328
+    - match: '$'
+      pop: true
+
+  orn-328:
+    - match: '.{1,20}'
+      scope: meta.field.eidr.cwr string.unquoted.cwr
+      set: orn-348
+    - match: '$'
+      pop: true
+
+  orn-348:
+    - match: '.{1,1}'
+      scope: meta.field.eidr-check-digit.cwr variable.parameter.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  per-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  per-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: per-12
+    - match: '$'
+      pop: true
+
+  per-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: per-20
+    - match: '$'
+      pop: true
+
+  per-20:
+    - match: '.{1,45}'
+      scope: meta.field.performing-artist-last-name.cwr string.unquoted.cwr
+      set: per-65
+    - match: '$'
+      pop: true
+
+  per-65:
+    - match: '.{1,30}'
+      scope: meta.field.performing-artist-first-name.cwr variable.parameter.cwr
+      set: per-95
+    - match: '$'
+      pop: true
+
+  per-95:
+    - match: '.{1,11}'
+      scope: meta.field.performing-artist-ipi.cwr storage.type.lookup.cwr
+      set: per-106
+    - match: '$'
+      pop: true
+
+  per-106:
+    - match: '.{1,13}'
+      scope: meta.field.performing-artist-ipi-base-number.cwr variable.language.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  pwr-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  pwr-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: pwr-12
+    - match: '$'
+      pop: true
+
+  pwr-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: pwr-20
+    - match: '$'
+      pop: true
+
+  pwr-20:
+    - match: '.{1,9}'
+      scope: meta.field.publisher-ip-number.cwr string.unquoted.cwr
+      set: pwr-29
+    - match: '$'
+      pop: true
+
+  pwr-29:
+    - match: '.{1,45}'
+      scope: meta.field.publisher-name.cwr variable.parameter.cwr
+      set: pwr-74
+    - match: '$'
+      pop: true
+
+  pwr-74:
+    - match: '.{1,14}'
+      scope: meta.field.submitter-agreement-number.cwr string.unquoted.cwr
+      set: pwr-88
+    - match: '$'
+      pop: true
+
+  pwr-88:
+    - match: '.{1,14}'
+      scope: meta.field.society-assigned-agreement-number.cwr variable.parameter.cwr
+      set: pwr-102
+    - match: '$'
+      pop: true
+
+  pwr-102:
+    - match: '.{1,9}'
+      scope: meta.field.writer-ip-number.cwr string.unquoted.cwr
+      set: pwr-111
+    - match: '$'
+      pop: true
+
+  pwr-111:
+    - match: '.{1,2}'
+      scope: meta.field.publisher-sequence-number.cwr constant.numeric.cwr
+      set: pwr-113
+    - match: '$'
+      pop: true
+
+  pwr-113:
+    - match: '.{1,1}'
+      scope: meta.field.relinquishment-indicator.cwr keyword.operator.word.boolean.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  rec-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  rec-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: rec-12
+    - match: '$'
+      pop: true
+
+  rec-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: rec-20
+    - match: '$'
+      pop: true
+
+  rec-20:
+    - match: '.{1,8}'
+      scope: meta.field.release-date.cwr constant.numeric.date.cwr
+      set: rec-28
+    - match: '$'
+      pop: true
+
+  rec-28:
+    - match: '.{1,60}'
+      scope: meta.field.constant.cwr string.unquoted.cwr
+      set: rec-88
+    - match: '$'
+      pop: true
+
+  rec-88:
+    - match: '.{1,6}'
+      scope: meta.field.release-duration.cwr constant.numeric.time.cwr
+      set: rec-94
+    - match: '$'
+      pop: true
+
+  rec-94:
+    - match: '.{1,5}'
+      scope: meta.field.constant.cwr string.unquoted.cwr
+      set: rec-99
+    - match: '$'
+      pop: true
+
+  rec-99:
+    - match: '.{1,60}'
+      scope: meta.field.album-title.cwr variable.parameter.cwr
+      set: rec-159
+    - match: '$'
+      pop: true
+
+  rec-159:
+    - match: '.{1,60}'
+      scope: meta.field.album-label.cwr string.unquoted.cwr
+      set: rec-219
+    - match: '$'
+      pop: true
+
+  rec-219:
+    - match: '.{1,18}'
+      scope: meta.field.release-catalog-number.cwr variable.parameter.cwr
+      set: rec-237
+    - match: '$'
+      pop: true
+
+  rec-237:
+    - match: '.{1,13}'
+      scope: meta.field.ean.cwr storage.type.lookup.cwr
+      set: rec-250
+    - match: '$'
+      pop: true
+
+  rec-250:
+    - match: '.{1,12}'
+      scope: meta.field.isrc.cwr variable.language.lookup.cwr
+      set: rec-262
+    - match: '$'
+      pop: true
+
+  rec-262:
+    - match: '.{1,1}'
+      scope: meta.field.recording-format.cwr storage.type.lookup.cwr
+      set: rec-263
+    - match: '$'
+      pop: true
+
+  rec-263:
+    - match: '.{1,1}'
+      scope: meta.field.recording-technique.cwr variable.language.lookup.cwr
+      set: rec-264
+    - match: '$'
+      pop: true
+
+  rec-264:
+    - match: '.{1,3}'
+      scope: meta.field.media-type.cwr storage.type.lookup.cwr
+      set: rec-267
+    - match: '$'
+      pop: true
+
+  rec-267:
+    - match: '.{1,60}'
+      scope: meta.field.recording-title.cwr string.unquoted.cwr
+      set: rec-327
+    - match: '$'
+      pop: true
+
+  rec-327:
+    - match: '.{1,60}'
+      scope: meta.field.version-title.cwr variable.parameter.cwr
+      set: rec-387
+    - match: '$'
+      pop: true
+
+  rec-387:
+    - match: '.{1,60}'
+      scope: meta.field.display-artist.cwr string.unquoted.cwr
+      set: rec-447
+    - match: '$'
+      pop: true
+
+  rec-447:
+    - match: '.{1,60}'
+      scope: meta.field.record-label.cwr variable.parameter.cwr
+      set: rec-507
+    - match: '$'
+      pop: true
+
+  rec-507:
+    - match: '.{1,20}'
+      scope: meta.field.isrc-validity.cwr storage.type.lookup.cwr
+      set: rec-527
+    - match: '$'
+      pop: true
+
+  rec-527:
+    - match: '.{1,14}'
+      scope: meta.field.submitter-recording-identifier.cwr string.unquoted.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  spt-or-opt-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  spt-or-opt-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: spt-or-opt-12
+    - match: '$'
+      pop: true
+
+  spt-or-opt-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: spt-or-opt-20
+    - match: '$'
+      pop: true
+
+  spt-or-opt-20:
+    - match: '.{1,9}'
+      scope: meta.field.interested-party-number.cwr string.unquoted.cwr
+      set: spt-or-opt-29
+    - match: '$'
+      pop: true
+
+  spt-or-opt-29:
+    - match: '.{1,6}'
+      scope: meta.field.constant.cwr
+      set: spt-or-opt-35
+    - match: '$'
+      pop: true
+
+  spt-or-opt-35:
+    - match: '.{1,5}'
+      scope: meta.field.pr-collection-share.cwr constant.numeric.cwr
+      set: spt-or-opt-40
+    - match: '$'
+      pop: true
+
+  spt-or-opt-40:
+    - match: '.{1,5}'
+      scope: meta.field.mr-collection-share.cwr support.constant.numeric.cwr
+      set: spt-or-opt-45
+    - match: '$'
+      pop: true
+
+  spt-or-opt-45:
+    - match: '.{1,5}'
+      scope: meta.field.sr-collection-share.cwr constant.numeric.cwr
+      set: spt-or-opt-50
+    - match: '$'
+      pop: true
+
+  spt-or-opt-50:
+    - match: '.{1,1}'
+      scope: meta.field.inclusion-exclusion-indicator.cwr storage.type.lookup.cwr
+      set: spt-or-opt-51
+    - match: '$'
+      pop: true
+
+  spt-or-opt-51:
+    - match: '.{1,4}'
+      scope: meta.field.tis-numeric-code.cwr variable.language.lookup.cwr
+      set: spt-or-opt-55
+    - match: '$'
+      pop: true
+
+  spt-or-opt-55:
+    - match: '.{1,1}'
+      scope: meta.field.shares-change.cwr constant.language.boolean.cwr
+      set: spt-or-opt-56
+    - match: '$'
+      pop: true
+
+  spt-or-opt-56:
+    - match: '.{1,3}'
+      scope: meta.field.sequence-number.cwr support.constant.numeric.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  spu-or-opu-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  spu-or-opu-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: spu-or-opu-12
+    - match: '$'
+      pop: true
+
+  spu-or-opu-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: spu-or-opu-20
+    - match: '$'
+      pop: true
+
+  spu-or-opu-20:
+    - match: '.{1,2}'
+      scope: meta.field.publisher-sequence-number.cwr constant.numeric.cwr
+      set: spu-or-opu-22
+    - match: '$'
+      pop: true
+
+  spu-or-opu-22:
+    - match: '.{1,9}'
+      scope: meta.field.interested-party-number.cwr string.unquoted.cwr
+      set: spu-or-opu-31
+    - match: '$'
+      pop: true
+
+  spu-or-opu-31:
+    - match: '.{1,45}'
+      scope: meta.field.publisher-name.cwr variable.parameter.cwr
+      set: spu-or-opu-76
+    - match: '$'
+      pop: true
+
+  spu-or-opu-76:
+    - match: '.{1,1}'
+      scope: meta.field.publisher-unknown-indicator.cwr constant.language.flag.cwr
+      set: spu-or-opu-77
+    - match: '$'
+      pop: true
+
+  spu-or-opu-77:
+    - match: '.{1,2}'
+      scope: meta.field.publisher-type.cwr storage.type.lookup.cwr
+      set: spu-or-opu-79
+    - match: '$'
+      pop: true
+
+  spu-or-opu-79:
+    - match: '.{1,9}'
+      scope: meta.field.tax-id-number.cwr string.unquoted.cwr
+      set: spu-or-opu-88
+    - match: '$'
+      pop: true
+
+  spu-or-opu-88:
+    - match: '.{1,11}'
+      scope: meta.field.publisher-ipi-name-number.cwr storage.type.lookup.cwr
+      set: spu-or-opu-99
+    - match: '$'
+      pop: true
+
+  spu-or-opu-99:
+    - match: '.{1,14}'
+      scope: meta.field.submitter-agreement-number.cwr string.unquoted.cwr
+      set: spu-or-opu-113
+    - match: '$'
+      pop: true
+
+  spu-or-opu-113:
+    - match: '.{1,3}'
+      scope: meta.field.pr-affiliation-society-number.cwr storage.type.lookup.cwr
+      set: spu-or-opu-116
+    - match: '$'
+      pop: true
+
+  spu-or-opu-116:
+    - match: '.{1,5}'
+      scope: meta.field.pr-ownership-share.cwr constant.numeric.cwr
+      set: spu-or-opu-121
+    - match: '$'
+      pop: true
+
+  spu-or-opu-121:
+    - match: '.{1,3}'
+      scope: meta.field.mr-society.cwr storage.type.lookup.cwr
+      set: spu-or-opu-124
+    - match: '$'
+      pop: true
+
+  spu-or-opu-124:
+    - match: '.{1,5}'
+      scope: meta.field.mr-ownership-share.cwr constant.numeric.cwr
+      set: spu-or-opu-129
+    - match: '$'
+      pop: true
+
+  spu-or-opu-129:
+    - match: '.{1,3}'
+      scope: meta.field.sr-society.cwr storage.type.lookup.cwr
+      set: spu-or-opu-132
+    - match: '$'
+      pop: true
+
+  spu-or-opu-132:
+    - match: '.{1,5}'
+      scope: meta.field.sr-ownership-share.cwr constant.numeric.cwr
+      set: spu-or-opu-137
+    - match: '$'
+      pop: true
+
+  spu-or-opu-137:
+    - match: '.{1,1}'
+      scope: meta.field.special-agreements-indicator.cwr storage.type.lookup.cwr
+      set: spu-or-opu-138
+    - match: '$'
+      pop: true
+
+  spu-or-opu-138:
+    - match: '.{1,1}'
+      scope: meta.field.first-recording-refusal-ind.cwr constant.language.flag.cwr
+      set: spu-or-opu-139
+    - match: '$'
+      pop: true
+
+  spu-or-opu-139:
+    - match: '.{1,1}'
+      scope: meta.field.filler.cwr
+      set: spu-or-opu-140
+    - match: '$'
+      pop: true
+
+  spu-or-opu-140:
+    - match: '.{1,13}'
+      scope: meta.field.publisher-ipi-base-number.cwr storage.type.lookup.cwr
+      set: spu-or-opu-153
+    - match: '$'
+      pop: true
+
+  spu-or-opu-153:
+    - match: '.{1,14}'
+      scope: meta.field.international-standard-agreement-code.cwr string.unquoted.cwr
+      set: spu-or-opu-167
+    - match: '$'
+      pop: true
+
+  spu-or-opu-167:
+    - match: '.{1,14}'
+      scope: meta.field.society-assigned-agreement-number.cwr variable.parameter.cwr
+      set: spu-or-opu-181
+    - match: '$'
+      pop: true
+
+  spu-or-opu-181:
+    - match: '.{1,2}'
+      scope: meta.field.agreement-type.cwr storage.type.lookup.cwr
+      set: spu-or-opu-183
+    - match: '$'
+      pop: true
+
+  spu-or-opu-183:
+    - match: '.{1,1}'
+      scope: meta.field.usa-license-ind.cwr variable.language.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  swr-or-owr-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  swr-or-owr-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: swr-or-owr-12
+    - match: '$'
+      pop: true
+
+  swr-or-owr-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: swr-or-owr-20
+    - match: '$'
+      pop: true
+
+  swr-or-owr-20:
+    - match: '.{1,9}'
+      scope: meta.field.interested-party-number.cwr string.unquoted.cwr
+      set: swr-or-owr-29
+    - match: '$'
+      pop: true
+
+  swr-or-owr-29:
+    - match: '.{1,45}'
+      scope: meta.field.writer-last-name.cwr variable.parameter.cwr
+      set: swr-or-owr-74
+    - match: '$'
+      pop: true
+
+  swr-or-owr-74:
+    - match: '.{1,30}'
+      scope: meta.field.writer-first-name.cwr string.unquoted.cwr
+      set: swr-or-owr-104
+    - match: '$'
+      pop: true
+
+  swr-or-owr-104:
+    - match: '.{1,1}'
+      scope: meta.field.writer-unknown-indicator.cwr constant.language.flag.cwr
+      set: swr-or-owr-105
+    - match: '$'
+      pop: true
+
+  swr-or-owr-105:
+    - match: '.{1,2}'
+      scope: meta.field.writer-designation-code.cwr storage.type.lookup.cwr
+      set: swr-or-owr-107
+    - match: '$'
+      pop: true
+
+  swr-or-owr-107:
+    - match: '.{1,9}'
+      scope: meta.field.tax-id-number.cwr string.unquoted.cwr
+      set: swr-or-owr-116
+    - match: '$'
+      pop: true
+
+  swr-or-owr-116:
+    - match: '.{1,11}'
+      scope: meta.field.writer-ipi-name-number.cwr storage.type.lookup.cwr
+      set: swr-or-owr-127
+    - match: '$'
+      pop: true
+
+  swr-or-owr-127:
+    - match: '.{1,3}'
+      scope: meta.field.pr-affiliation-society-number.cwr variable.language.lookup.cwr
+      set: swr-or-owr-130
+    - match: '$'
+      pop: true
+
+  swr-or-owr-130:
+    - match: '.{1,5}'
+      scope: meta.field.pr-ownership-share.cwr constant.numeric.cwr
+      set: swr-or-owr-135
+    - match: '$'
+      pop: true
+
+  swr-or-owr-135:
+    - match: '.{1,3}'
+      scope: meta.field.mr-society.cwr storage.type.lookup.cwr
+      set: swr-or-owr-138
+    - match: '$'
+      pop: true
+
+  swr-or-owr-138:
+    - match: '.{1,5}'
+      scope: meta.field.mr-ownership-share.cwr constant.numeric.cwr
+      set: swr-or-owr-143
+    - match: '$'
+      pop: true
+
+  swr-or-owr-143:
+    - match: '.{1,3}'
+      scope: meta.field.sr-society.cwr storage.type.lookup.cwr
+      set: swr-or-owr-146
+    - match: '$'
+      pop: true
+
+  swr-or-owr-146:
+    - match: '.{1,5}'
+      scope: meta.field.sr-ownership-share.cwr constant.numeric.cwr
+      set: swr-or-owr-151
+    - match: '$'
+      pop: true
+
+  swr-or-owr-151:
+    - match: '.{1,1}'
+      scope: meta.field.reversionary-indicator.cwr keyword.operator.word.flag.cwr
+      set: swr-or-owr-152
+    - match: '$'
+      pop: true
+
+  swr-or-owr-152:
+    - match: '.{1,1}'
+      scope: meta.field.first-recording-refusal-ind.cwr constant.language.boolean.cwr
+      set: swr-or-owr-153
+    - match: '$'
+      pop: true
+
+  swr-or-owr-153:
+    - match: '.{1,1}'
+      scope: meta.field.work-for-hire-indicator.cwr keyword.operator.word.boolean.cwr
+      set: swr-or-owr-154
+    - match: '$'
+      pop: true
+
+  swr-or-owr-154:
+    - match: '.{1,1}'
+      scope: meta.field.filler.cwr
+      set: swr-or-owr-155
+    - match: '$'
+      pop: true
+
+  swr-or-owr-155:
+    - match: '.{1,13}'
+      scope: meta.field.writer-ipi-base-number.cwr storage.type.lookup.cwr
+      set: swr-or-owr-168
+    - match: '$'
+      pop: true
+
+  swr-or-owr-168:
+    - match: '.{1,12}'
+      scope: meta.field.personal-number.cwr constant.numeric.cwr
+      set: swr-or-owr-180
+    - match: '$'
+      pop: true
+
+  swr-or-owr-180:
+    - match: '.{1,1}'
+      scope: meta.field.usa-license-ind.cwr storage.type.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  swt-or-owt-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  swt-or-owt-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: swt-or-owt-12
+    - match: '$'
+      pop: true
+
+  swt-or-owt-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: swt-or-owt-20
+    - match: '$'
+      pop: true
+
+  swt-or-owt-20:
+    - match: '.{1,9}'
+      scope: meta.field.interested-party-number.cwr string.unquoted.cwr
+      set: swt-or-owt-29
+    - match: '$'
+      pop: true
+
+  swt-or-owt-29:
+    - match: '.{1,5}'
+      scope: meta.field.pr-collection-share.cwr constant.numeric.cwr
+      set: swt-or-owt-34
+    - match: '$'
+      pop: true
+
+  swt-or-owt-34:
+    - match: '.{1,5}'
+      scope: meta.field.mr-collection-share.cwr support.constant.numeric.cwr
+      set: swt-or-owt-39
+    - match: '$'
+      pop: true
+
+  swt-or-owt-39:
+    - match: '.{1,5}'
+      scope: meta.field.sr-collection-share.cwr constant.numeric.cwr
+      set: swt-or-owt-44
+    - match: '$'
+      pop: true
+
+  swt-or-owt-44:
+    - match: '.{1,1}'
+      scope: meta.field.inclusion-exclusion-indicator.cwr storage.type.lookup.cwr
+      set: swt-or-owt-45
+    - match: '$'
+      pop: true
+
+  swt-or-owt-45:
+    - match: '.{1,4}'
+      scope: meta.field.tis-numeric-code.cwr variable.language.lookup.cwr
+      set: swt-or-owt-49
+    - match: '$'
+      pop: true
+
+  swt-or-owt-49:
+    - match: '.{1,1}'
+      scope: meta.field.shares-change.cwr constant.language.boolean.cwr
+      set: swt-or-owt-50
+    - match: '$'
+      pop: true
+
+  swt-or-owt-50:
+    - match: '.{1,3}'
+      scope: meta.field.sequence-number.cwr support.constant.numeric.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  ter-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  ter-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: ter-12
+    - match: '$'
+      pop: true
+
+  ter-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: ter-20
+    - match: '$'
+      pop: true
+
+  ter-20:
+    - match: '.{1,1}'
+      scope: meta.field.inclusion-exclusion-indicator.cwr storage.type.lookup.cwr
+      set: ter-21
+    - match: '$'
+      pop: true
+
+  ter-21:
+    - match: '.{1,4}'
+      scope: meta.field.tis-numeric-code.cwr variable.language.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  ver-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  ver-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: ver-12
+    - match: '$'
+      pop: true
+
+  ver-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: ver-20
+    - match: '$'
+      pop: true
+
+  ver-20:
+    - match: '.{1,60}'
+      scope: meta.field.original-work-title.cwr string.unquoted.cwr
+      set: ver-80
+    - match: '$'
+      pop: true
+
+  ver-80:
+    - match: '.{1,11}'
+      scope: meta.field.iswc-of-original-work.cwr variable.parameter.cwr
+      set: ver-91
+    - match: '$'
+      pop: true
+
+  ver-91:
+    - match: '.{1,2}'
+      scope: meta.field.language-code.cwr storage.type.lookup.cwr
+      set: ver-93
+    - match: '$'
+      pop: true
+
+  ver-93:
+    - match: '.{1,45}'
+      scope: meta.field.writer-1-last-name.cwr string.unquoted.cwr
+      set: ver-138
+    - match: '$'
+      pop: true
+
+  ver-138:
+    - match: '.{1,30}'
+      scope: meta.field.writer-1-first-name.cwr variable.parameter.cwr
+      set: ver-168
+    - match: '$'
+      pop: true
+
+  ver-168:
+    - match: '.{1,60}'
+      scope: meta.field.source.cwr string.unquoted.cwr
+      set: ver-228
+    - match: '$'
+      pop: true
+
+  ver-228:
+    - match: '.{1,11}'
+      scope: meta.field.writer-1-ipi-name-number.cwr storage.type.lookup.cwr
+      set: ver-239
+    - match: '$'
+      pop: true
+
+  ver-239:
+    - match: '.{1,13}'
+      scope: meta.field.writer-1-ipi-base-number.cwr variable.language.lookup.cwr
+      set: ver-252
+    - match: '$'
+      pop: true
+
+  ver-252:
+    - match: '.{1,45}'
+      scope: meta.field.writer-2-last-name.cwr string.unquoted.cwr
+      set: ver-297
+    - match: '$'
+      pop: true
+
+  ver-297:
+    - match: '.{1,30}'
+      scope: meta.field.writer-2-first-name.cwr variable.parameter.cwr
+      set: ver-327
+    - match: '$'
+      pop: true
+
+  ver-327:
+    - match: '.{1,11}'
+      scope: meta.field.writer-2-ipi-name-number.cwr storage.type.lookup.cwr
+      set: ver-338
+    - match: '$'
+      pop: true
+
+  ver-338:
+    - match: '.{1,13}'
+      scope: meta.field.writer-2-ipi-base-number.cwr variable.language.lookup.cwr
+      set: ver-351
+    - match: '$'
+      pop: true
+
+  ver-351:
+    - match: '.{1,14}'
+      scope: meta.field.submitter-work-number.cwr string.unquoted.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  xrf-record:
+    - meta_scope: meta.record.detail.cwr
+    - match: ''
+      pop: true
+
+  xrf-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: xrf-12
+    - match: '$'
+      pop: true
+
+  xrf-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: xrf-20
+    - match: '$'
+      pop: true
+
+  xrf-20:
+    - match: '.{1,3}'
+      scope: meta.field.organisationcode.cwr string.unquoted.cwr
+      set: xrf-23
+    - match: '$'
+      pop: true
+
+  xrf-23:
+    - match: '.{1,14}'
+      scope: meta.field.identifier.cwr variable.parameter.cwr
+      set: xrf-37
+    - match: '$'
+      pop: true
+
+  xrf-37:
+    - match: '.{1,1}'
+      scope: meta.field.identifier-type.cwr storage.type.lookup.cwr
+      set: xrf-38
+    - match: '$'
+      pop: true
+
+  xrf-38:
+    - match: '.{1,1}'
+      scope: meta.field.validity.cwr constant.language.flag.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  line-end:
+    - match: '$'
+      pop: true

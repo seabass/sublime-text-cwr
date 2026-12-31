@@ -1,0 +1,7 @@
+# Real CWR files used for local testing must never be committed.
+*.[vV]21
+*.[vV]22
+!syntax_test_*
+records.json
+__pycache__/
+.desloppify/
