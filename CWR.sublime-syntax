@@ -40,6 +40,9 @@ contexts:
     - match: '^(?:EXC|ISW|NWR|REV)'
       scope: meta.field.record-type.cwr entity.name.tag.record.cwr
       push: [nwr-rev-isw-exc-record, nwr-rev-isw-exc-4]
+    - match: '^(?:SOC)'
+      scope: meta.field.record-type.cwr entity.name.tag.record.cwr
+      push: [soc-record, soc-4]
     - match: '^(?:ALT)'
       scope: meta.field.record-type.cwr support.function.record.cwr
       push: [alt-record, alt-4]
@@ -765,6 +768,95 @@ contexts:
   nwr-rev-isw-exc-269:
     - match: '.{1,1}'
       scope: meta.field.ai-indicator.cwr variable.language.lookup.cwr
+      set: line-end
+    - match: '$'
+      pop: true
+
+  soc-record:
+    - meta_scope: meta.record.transaction.cwr
+    - match: ''
+      pop: true
+
+  soc-4:
+    - match: '.{1,8}'
+      scope: meta.field.transaction-sequence-number.cwr comment.line.sequence.cwr
+      set: soc-12
+    - match: '$'
+      pop: true
+
+  soc-12:
+    - match: '.{1,8}'
+      scope: meta.field.record-sequence-number.cwr comment.line.sequence.cwr
+      set: soc-20
+    - match: '$'
+      pop: true
+
+  soc-20:
+    - match: '.{1,8}'
+      scope: meta.field.creation-date.cwr constant.numeric.date.cwr
+      set: soc-28
+    - match: '$'
+      pop: true
+
+  soc-28:
+    - match: '.{1,6}'
+      scope: meta.field.creation-time.cwr support.constant.time.cwr
+      set: soc-34
+    - match: '$'
+      pop: true
+
+  soc-34:
+    - match: '.{1,5}'
+      scope: meta.field.original-group-id.cwr constant.numeric.cwr
+      set: soc-39
+    - match: '$'
+      pop: true
+
+  soc-39:
+    - match: '.{1,8}'
+      scope: meta.field.original-transaction-sequence-number.cwr support.constant.numeric.cwr
+      set: soc-47
+    - match: '$'
+      pop: true
+
+  soc-47:
+    - match: '.{1,3}'
+      scope: meta.field.original-transaction-type.cwr storage.type.lookup.cwr
+      set: soc-50
+    - match: '$'
+      pop: true
+
+  soc-50:
+    - match: '.{1,60}'
+      scope: meta.field.creation-title.cwr string.unquoted.cwr
+      set: soc-110
+    - match: '$'
+      pop: true
+
+  soc-110:
+    - match: '.{1,20}'
+      scope: meta.field.submitter-creation-number.cwr variable.parameter.cwr
+      set: soc-130
+    - match: '$'
+      pop: true
+
+  soc-130:
+    - match: '.{1,20}'
+      scope: meta.field.society-work-number.cwr string.unquoted.cwr
+      set: soc-150
+    - match: '$'
+      pop: true
+
+  soc-150:
+    - match: '.{1,8}'
+      scope: meta.field.processing-date.cwr constant.numeric.date.cwr
+      set: soc-158
+    - match: '$'
+      pop: true
+
+  soc-158:
+    - match: '.{1,2}'
+      scope: meta.field.transaction-status.cwr storage.type.lookup.cwr
       set: line-end
     - match: '$'
       pop: true

@@ -38,13 +38,21 @@ class Layouts:
         entry = self._data[version][record]
         return record if entry["fields"] else self.owner(entry["extends"], version)
 
+    def renames(self, record: str, version: str) -> dict[str, str]:
+        """Fields that this record names differently from the layout it reuses, by key."""
+        return self._data[version][record].get("renames", {})
+
     def fields(self, record: str, version: str) -> list[Field]:
         entry = self._data[version][self.owner(record, version)]
-        return [Field(f[0], f[1], int(f[2]), int(f[3]), f[4]) for f in entry["fields"]]
+        names = self.renames(record, version)
+        return [Field(f[0], names.get(f[0], f[1]), int(f[2]), int(f[3]), f[4]) for f in entry["fields"]]
+
+    def latest_version(self, record: str) -> str:
+        """CWR 2.2, or 2.1 for a record that 2.2 does not define."""
+        return "CWR22" if self.has(record, "CWR22") else "CWR21"
 
     def latest(self, record: str) -> list[Field]:
-        """The CWR 2.2 layout, or the 2.1 layout for a record that 2.2 does not define."""
-        return self.fields(record, "CWR22" if self.has(record, "CWR22") else "CWR21")
+        return self.fields(record, self.latest_version(record))
 
     def record_types(self) -> list[str]:
         """Every concrete record type of either version, e.g. "NWR"."""

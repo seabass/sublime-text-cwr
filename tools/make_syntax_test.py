@@ -13,7 +13,7 @@ import sys
 from layouts import Field, Layouts
 
 KIND = {"HDR": "control", "GRH": "control", "GRT": "control", "TRL": "control", "NWR": "transaction",
-        "REV": "transaction", "ISW": "transaction", "EXC": "transaction", "AGR": "transaction", "ACK": "transaction"}
+        "REV": "transaction", "ISW": "transaction", "EXC": "transaction", "AGR": "transaction", "ACK": "transaction", "SOC": "transaction"}
 
 
 def synthetic(record: str, fields: list[Field]) -> str:
@@ -50,6 +50,7 @@ def build(layouts: Layouts, sample: list[str]) -> list[str]:
     out += assertions(line[:162] + " " * 25 + line[187:], orn22)
     out += assertions(synthetic("ORN", orn21), orn21)
     out += assertions(synthetic("NAT", layouts.latest("NAT")), layouts.latest("NAT"))
+    out += assertions(synthetic("SOC", layouts.latest("SOC")), layouts.latest("SOC"))
 
     nwr = next(line for line in sample if line.startswith("NWR"))
     out += assertions(nwr[:40], layouts.latest("NWR"))

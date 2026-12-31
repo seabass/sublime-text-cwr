@@ -207,6 +207,20 @@ NAT0000000011111111CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
 #                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.title.cwr
 #                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^ meta.field.title-type.cwr
 #                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^^ meta.field.language-code.cwr
+SOC000000001111111122222222DDDDDDEEEEE55555555GGGHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH888888888888888888889999999999999999999900000000LL
+# <- meta.record.transaction.cwr meta.field.record-type.cwr
+#  ^^^^^^^^ meta.field.transaction-sequence-number.cwr
+#          ^^^^^^^^ meta.field.record-sequence-number.cwr
+#                  ^^^^^^^^ meta.field.creation-date.cwr
+#                          ^^^^^^ meta.field.creation-time.cwr
+#                                ^^^^^ meta.field.original-group-id.cwr
+#                                     ^^^^^^^^ meta.field.original-transaction-sequence-number.cwr
+#                                             ^^^ meta.field.original-transaction-type.cwr
+#                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.field.creation-title.cwr
+#                                                                                                            ^^^^^^^^^^^^^^^^^^^^ meta.field.submitter-creation-number.cwr
+#                                                                                                                                ^^^^^^^^^^^^^^^^^^^^ meta.field.society-work-number.cwr
+#                                                                                                                                                    ^^^^^^^^ meta.field.processing-date.cwr
+#                                                                                                                                                            ^^ meta.field.transaction-status.cwr
 NWR0000000000000000MEGALOVANIA          
 # <- meta.record.transaction.cwr meta.field.record-type.cwr
 #  ^^^^^^^^ meta.field.transaction-sequence-number.cwr

@@ -12,15 +12,16 @@ import sys
 from layouts import Field, Layouts
 
 CONTROL = {"HDR", "GRH", "GRT", "TRL"}
-TRANSACTION = {"AGR", "NWR", "REV", "ISW", "EXC", "ACK"}
+TRANSACTION = {"AGR", "NWR", "REV", "ISW", "EXC", "ACK", "SOC"}
 RECORD_TYPE_SCOPE = {
     "control": "keyword.control.record.cwr",
     "transaction": "entity.name.tag.record.cwr",
     "detail": "support.function.record.cwr",
 }
 
-# (field key, layout) pairs that are listed in Goto Symbol.
-SYMBOLS = {("WorkTitle", "NWR_REV_ISW_EXC"), ("SubmitterAgreementNumber", "AGR"), ("CreationTitle", "ACK")}
+# (field key, record type) pairs that are listed in Goto Symbol. SOC is left out: the NWR
+# that always follows it carries the same title, and the work would be listed twice.
+SYMBOLS = {("WorkTitle", "NWR"), ("SubmitterAgreementNumber", "AGR"), ("CreationTitle", "ACK")}
 SEQUENCE_NUMBERS = {"TransactionSequenceNumber", "RecordSequenceNumber"}
 BLANK = {"Filler", "Constant"}
 
@@ -74,8 +75,8 @@ def family(scope: str) -> str:
 class FieldScopes:
     """Chooses the scope of each field in turn, so that neighbors do not share a color."""
 
-    def __init__(self, layout: str, previous: str) -> None:
-        self.layout = layout
+    def __init__(self, records: list[str], previous: str) -> None:
+        self.records = records
         self.previous = previous
 
     def next(self, field: Field) -> str:
@@ -86,7 +87,7 @@ class FieldScopes:
         if field.key in SEQUENCE_NUMBERS:
             self.previous = "comment"
             return meta + " comment.line.sequence.cwr"
-        if (field.key, self.layout) in SYMBOLS:
+        if any((field.key, record) in SYMBOLS for record in self.records):
             self.previous = "entity"
             return meta + " entity.name.section.cwr"
         scope, alternate = SCOPE[field.format]
@@ -114,7 +115,7 @@ def field_contexts(name: str, field: Field, scope: str, following: str) -> list[
 
 def orn_identifier_contexts(name: str, old: list[Field], scopes: FieldScopes, following: str) -> list[str]:
     """Columns 163-187 of ORN: filler in CWR 2.2, V-ISAN and ISAN in CWR 2.1."""
-    old_scopes = FieldScopes(scopes.layout, scopes.previous)
+    old_scopes = FieldScopes(scopes.records, scopes.previous)
     first = old[0]
     blocks = [
         "\n  %s:\n    # CWR 2.2: filler (the identifiers moved to 302-348). Also matches an empty CWR 2.1 V-ISAN." % name,
@@ -132,28 +133,34 @@ def orn_identifier_contexts(name: str, old: list[Field], scopes: FieldScopes, fo
 
 def build(layouts: Layouts) -> str:
     # Records that share a layout (SPU and OPU, or NWR, REV, ISW and EXC) share one chain.
+    # A record that renames fields of the layout it reuses (SOC) gets a chain of its own, so
+    # that its scopes carry its own field names.
     groups: dict[str, list[str]] = {}
+    owners: dict[str, str] = {}
     for record in layouts.record_types():
-        version = "CWR22" if layouts.has(record, "CWR22") else "CWR21"
-        groups.setdefault(layouts.owner(record, version), []).append(record)
+        version = layouts.latest_version(record)
+        group = record if layouts.renames(record, version) else layouts.owner(record, version)
+        groups.setdefault(group, []).append(record)
+        owners[group] = layouts.owner(record, version)
 
-    def kind(owner: str) -> str:
-        if owner in CONTROL:
+    def kind(group: str) -> str:
+        if group in CONTROL:
             return "control"
-        return "transaction" if TRANSACTION & set(groups[owner]) else "detail"
+        return "transaction" if TRANSACTION & set(groups[group]) else "detail"
 
     main, contexts = [HEADER], []
-    for owner in sorted(groups, key=lambda o: (["control", "transaction", "detail"].index(kind(o)), o)):
-        fields = layouts.latest(groups[owner][0])
-        prefix = owner.lower().replace("_", "-")
-        type_scope = RECORD_TYPE_SCOPE[kind(owner)]
+    for group in sorted(groups, key=lambda g: (["control", "transaction", "detail"].index(kind(g)), g)):
+        owner = owners[group]
+        fields = layouts.latest(groups[group][0])
+        prefix = (group if len(groups[group]) > 1 else groups[group][0]).lower().replace("_", "-")
+        type_scope = RECORD_TYPE_SCOPE[kind(group)]
 
-        main.append("    - match: '^(?:%s)'" % "|".join(groups[owner]))
+        main.append("    - match: '^(?:%s)'" % "|".join(groups[group]))
         main.append("      scope: meta.field.record-type.cwr %s" % type_scope)
         main.append("      push: [%s-record, %s-%d]" % (prefix, prefix, fields[1].start))
-        contexts.append("\n  %s-record:\n    - meta_scope: meta.record.%s.cwr\n    - match: ''\n      pop: true" % (prefix, kind(owner)))
+        contexts.append("\n  %s-record:\n    - meta_scope: meta.record.%s.cwr\n    - match: ''\n      pop: true" % (prefix, kind(group)))
 
-        scopes = FieldScopes(owner, family(type_scope))
+        scopes = FieldScopes(groups[group], family(type_scope))
         rest = fields[1:]
         for index, field in enumerate(rest):
             name = "%s-%d" % (prefix, field.start)

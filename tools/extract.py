@@ -21,6 +21,8 @@ PREFIX = [
     ["RecordSequenceNumber", "Record Sequence #", 12, 8, "N"],
 ]
 
+# A record that reuses another record's layout under its own field names, as SOC does with ACK.
+RENAME_CALL = re.compile(r"->field\('(\w+)'\)->setName\('([^']+)'\)")
 FIELD_CALL = re.compile(r"(addPrefixData\(\))|_addField\('(\w+)',\s*\[(.*?)\n\t\t\]\)", re.S)
 
 
@@ -47,7 +49,8 @@ def read_record(path: str) -> dict:
         fmt = re.search(r"FORMAT_TYPE_(\w+)", body).group(1)
         fields.append([call.group(2), setting(body, "Name"), int(setting(body, "Start")), int(setting(body, "Size")), FORMATS[fmt]])
     parent = re.search(r"class \w+ extends ([\\\w]+)", source).group(1).split("\\")[-1]
-    return {"fields": fields, "extends": parent, "abstract": "abstract class" in source}
+    renames = dict(RENAME_CALL.findall(source))
+    return {"fields": fields, "extends": parent, "abstract": "abstract class" in source, "renames": renames}
 
 
 def main(cwrphp: str, target: str) -> None:

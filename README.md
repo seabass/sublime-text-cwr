@@ -9,10 +9,11 @@ next begins without counting columns.
 
 ## Features
 
-- **All CWR 2.1 and 2.2 record types**, including the 2.2-only `OPT`, `OWT` and `XRF`.
-  One syntax covers both versions; no need to pick one.
+- **All CWR 2.1 and 2.2 record types**, including the 2.2-only `OPT`, `OWT` and `XRF`,
+  and the `SOC` society extraction record of CWR Light. One syntax covers both versions;
+  no need to pick one.
 - **Record types stand out**: control records (`HDR`, `GRH`, `GRT`, `TRL`), transaction
-  headers (`NWR`, `REV`, `ISW`, `EXC`, `AGR`, `ACK`) and detail records each get their own color.
+  headers (`NWR`, `REV`, `ISW`, `EXC`, `AGR`, `ACK`, `SOC`) and detail records each get their own color.
 - **Fields are colored by format**: text, numbers, dates and times, lookup codes and
   flags. Neighboring fields of the same format alternate colors.
 - **Field names on demand**: put the caret on any value and press
